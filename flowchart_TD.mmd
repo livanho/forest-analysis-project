@@ -1,0 +1,21 @@
+flowchart TD
+    Start([Start]) --> Init["Initialize:<br/>four_leg_count = 0<br/>LEG_COUNT_MAP"]
+    Init --> Loop{"For each animal<br/>in animals list?"}
+    Loop -->|End of list| Return["Return<br/>four_leg_count"]
+    Loop -->|Next animal| Normalize["Normalize name:<br/>strip + lowercase"]
+    Normalize --> Lookup["Look up leg count<br/>in LEG_COUNT_MAP"]
+    Lookup --> Check{"legs == 4?"}
+    Check -->|No| Loop
+    Check -->|Yes| Increment["Increment<br/>four_leg_count += 1"]
+    Increment --> Loop
+    Return --> End([End])
+    
+    style Start fill:#90EE90,color:#000,stroke:#333,stroke-width:2px
+    style End fill:#FFB6C6,color:#000,stroke:#333,stroke-width:2px
+    style Check fill:#FFE4B5,color:#000,stroke:#333,stroke-width:2px
+    style Loop fill:#87CEEB,color:#000,stroke:#333,stroke-width:2px
+    style Init fill:#DDA0DD,color:#000,stroke:#333,stroke-width:2px
+    style Normalize fill:#F0E68C,color:#000,stroke:#333,stroke-width:2px
+    style Lookup fill:#F0E68C,color:#000,stroke:#333,stroke-width:2px
+    style Increment fill:#98FB98,color:#000,stroke:#333,stroke-width:2px
+    style Return fill:#FFB6C6,color:#000,stroke:#333,stroke-width:2px
